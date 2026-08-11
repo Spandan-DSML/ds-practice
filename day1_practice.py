@@ -22,3 +22,21 @@ students = [
 ]
 
 print(sort_by_score(students))
+
+
+import csv
+
+with open('sample.csv', 'w') as f:
+    f.write("name,age,city\nAmit,25,Kolkata\nPriya,30,Mumbai\nRahul,22,Delhi\nSneha,28,Kolkata\n")
+
+
+import pandas as pd
+
+df = pd.read_csv('sample.csv')
+print(df)
+
+print(df[df['city'] == 'Kolkata'])
+
+print(df[['name', 'age']])
+
+print(df.sort_values('age'))
